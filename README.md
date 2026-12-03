@@ -1,8 +1,8 @@
 # Shell_Tris
 
-A simple, terminal-based Tetris game written entirely in Bash, developed for the **Operating System Lab (Course ID: 210)**.
+**Shell_Tris** is a lightweight, terminal-based Tetris game written entirely in Bash as part of the **Operating System Lab** coursework for **Course 210**.
 
-Shell_Tris runs directly inside a Unix-like shell without external game engines or compiled binaries. It leverages ANSI escape sequences for rendering, `stty` and timed `read` calls for non-blocking keyboard and mouse input, and POSIX signal traps for terminal resize handling and clean terminal restoration.
+Designed to run directly inside a Unix-like shell without external game engines or compiled binaries, it demonstrates low-level terminal control using ANSI escape sequences for rendering, `stty` and timed `read` calls for non-blocking keyboard and mouse input, and POSIX signal traps for dynamic resize handling and clean terminal restoration.
 
 ![Shell_Tris Main Menu](assets/img/menu.png)
 
