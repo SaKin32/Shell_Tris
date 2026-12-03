@@ -52,7 +52,7 @@ Clone the repository and make the script executable:
 ```bash
 git clone https://github.com/SaKin32/Shell_Tris.git
 cd Shell_Tris
-chmod +x tetris.sh
+chmod u+x tetris.sh
 ```
 
 ### Linux
