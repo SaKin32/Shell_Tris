@@ -4,6 +4,8 @@ A simple, terminal-based Tetris game written entirely in Bash, developed for the
 
 Shell_Tris runs directly inside a Unix-like shell without external game engines or compiled binaries. It leverages ANSI escape sequences for rendering, `stty` and timed `read` calls for non-blocking keyboard and mouse input, and POSIX signal traps for terminal resize handling and clean terminal restoration.
 
+![Shell_Tris Main Menu](assets/img/menu.png)
+
 ---
 
 ## Table of Contents
@@ -148,6 +150,10 @@ bash tetris.sh
 | `r` / `R` | Resume paused game (when active) |
 | `q` / `Q` | Quit game |
 
+When a game is paused with `p`, `P`, or `Esc`, the main menu displays a **Resume** option with your current score:
+
+![Paused Menu with Resume Option](assets/img/resume.png)
+
 ### In-Game
 
 | Input | Action |
@@ -157,6 +163,8 @@ bash tetris.sh
 | `Down` Arrow | Soft drop (move piece down one row) |
 | `p` / `P` / `Esc` | Pause and return to main menu |
 | `q` / `Q` | End current game and save score |
+
+![Active Gameplay](assets/img/gameplay.png)
 
 ---
 
@@ -233,6 +241,12 @@ flowchart TD
      - **If `getkey` times out**: Calls `down()`, applying one gravity step (moving the piece down one row, or locking it via `place()` if blocked).
      - **If interrupted by `WINCH`**: Skips the gravity step so resizing does not unfairly drop the piece.
    - When `over=1` (a newly spawned piece fails `fits`), saves the score if greater than zero and returns to the outer menu loop.
+
+![Game Over Screen](assets/img/gameover.png)
+
+   - Subsequent sessions read the top score directly from `~/.tetris_scores` and display it on the main menu:
+
+![High Score Display](assets/img/highscore.png)
 
 ### Input and Signal Handling
 
