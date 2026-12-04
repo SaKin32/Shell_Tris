@@ -65,6 +65,7 @@ rgb_bg() {
   fi
 }
 
+# ---------- Color theme ----------
 # Piece colours (256-colour numbers). Position in the list = piece number:
 # 0 = empty, 197 = red (I), 40 = green (O), 220 = yellow (T), 33 = blue (S),
 # 135 = purple (Z), 208 = orange (J), 255 = white (L)
@@ -86,10 +87,6 @@ for i in 1 2 3 4 5 6 7; do
   CELLB[i]=$'\033[4m\033[38;5;233m\033[48;5;'${CLR[i]}$'m▏  ▕\033[0m'
 done
 
-# The 7 Tetris pieces in the order I O T S Z J L.
-# Each piece has 4 blocks, written as "row column" pairs.
-P=("0 0 0 1 0 2 0 3" "0 0 0 1 1 0 1 1" "0 1 1 0 1 1 1 2" "0 1 0 2 1 0 1 1" "0 0 0 1 1 1 1 2" "0 0 1 0 1 1 1 2" "0 2 1 0 1 1 1 2")
-
 # Text styles used on the screen:
 # Z     = reset colour
 # D     = white text on dark grey (menu buttons)
@@ -97,12 +94,18 @@ P=("0 0 0 1 0 2 0 3" "0 0 0 1 1 0 1 1" "0 1 1 0 1 1 1 2" "0 1 0 2 1 0 1 1" "0 0 
 # TC    = dark grey (TETRIS title letters)
 # PANEL = white text on dark grey (side panel)
 # F     = cyan on dark grey (board border)
+# SELC  = black text on yellow (selected button)
 Z=$'\033[0m'
 D=$'\033[1;97m\033[48;5;236m'
 WH=$'\033[1;93m\033[48;5;236m'
 TC=$'\033[48;5;236m'
 PANEL=$'\033[48;5;236m\033[97m'
 F=$'\033[48;5;236m\033[96m'
+SELC=$'\033[1;30m\033[48;5;221m'
+
+# The 7 Tetris pieces in the order I O T S Z J L.
+# Each piece has 4 blocks, written as "row column" pairs.
+P=("0 0 0 1 0 2 0 3" "0 0 0 1 1 0 1 1" "0 1 1 0 1 1 1 2" "0 1 0 2 1 0 1 1" "0 0 0 1 1 1 1 2" "0 0 1 0 1 1 1 2" "0 2 1 0 1 1 1 2")
 
 # G: shapes of the large letters used in the TETRIS title
 declare -A G
@@ -340,9 +343,6 @@ draw() {
 }
 
 # ---------- Input: keyboard (including arrow keys) and mouse ----------
-# SELC: black text on yellow (selected button)
-SELC=$'\033[1;30m\033[48;5;221m'
-
 # getkey: reads one keyboard or mouse input.
 # It sets KEY to UP, DOWN, LEFT, RIGHT, ENTER, ESC, CLICK, MOVE, OTHER or the typed character
 getkey() {
