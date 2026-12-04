@@ -184,6 +184,8 @@ TETRIS_SCALE=1 bash tetris.sh
 TETRIS_256=1 bash tetris.sh
 ```
 
+All color definitions are grouped in the "Color theme" block near the top of `tetris.sh`.
+
 ---
 
 ## Architecture and Loop System
