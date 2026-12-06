@@ -1,6 +1,6 @@
 # Shell_Tris
 
-**Presentation:** [View slides](https://e3nfq8p8qu.view.miinideck.com/BaMEgyK8qAna4R3GBbQTWhPQgvV8hwqh)
+**Presentation:** [View slides](https://tidy-island-s8aw.view.miinideck.com/index-jmC8RtjV9McS6lqQ14rJ1mv6QEc2SDdN)
 
 **Shell_Tris** is a lightweight, terminal-based Tetris game written entirely in Bash as part of the **Operating System Lab** coursework for **CSE 210**.
 
